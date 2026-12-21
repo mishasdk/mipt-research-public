@@ -1,0 +1,32 @@
+# CPython 3.12. Training and evaluation use the CUDA 13.0 builds on Linux.
+torch==2.14.1; sys_platform == "linux"
+torchvision==0.29.1; sys_platform == "linux"
+torch==2.15.0; sys_platform == "darwin"
+torchvision==0.29.2; sys_platform == "darwin"
+diffusers==0.43.0
+transformers==5.27.0; sys_platform == "darwin"
+transformers==5.24.0; sys_platform == "linux"
+safetensors==0.8.0
+numpy==2.5.5; sys_platform == "darwin"
+numpy==2.4.6; sys_platform == "linux"
+Pillow==13.0.0
+pycocotools==2.0.11
+omegaconf==2.4.0
+einops==0.8.2
+timm==1.0.32; sys_platform == "darwin"
+timm==1.0.31; sys_platform == "linux"
+opencv-python-headless==5.1.0.95
+lpips==0.1.4
+scikit-image==0.26.0; sys_platform == "darwin"
+scikit-image==0.25.2; sys_platform == "linux"
+scikit-learn==1.9.1; sys_platform == "darwin"
+scikit-learn==1.6.1; sys_platform == "linux"
+matplotlib==3.11.2; sys_platform == "darwin"
+matplotlib==3.10.0; sys_platform == "linux"
+nbformat==5.11.1
+ipykernel==7.4.0; sys_platform == "darwin"
+ipykernel==6.17.1; sys_platform == "linux"
+jupyterlab==4.6.7
+huggingface-hub==2.6.0; sys_platform == "darwin"
+huggingface-hub==1.33.0; sys_platform == "linux"
+accelerate==1.16.0; sys_platform == "linux"
