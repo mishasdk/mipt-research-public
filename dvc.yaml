@@ -1,0 +1,41 @@
+stages:
+  download:
+    foreach: [train2017, val2017, test2017, annotations_trainval2017]
+    do:
+      cmd: scripts/data/download_coco.sh ${item}
+      deps:
+        - scripts/data/download_coco.sh
+      outs:
+        - data/raw/coco2017/archives/${item}.zip
+  extract_train:
+    cmd: scripts/data/extract_coco.sh train2017
+    deps:
+      - scripts/data/extract_coco.sh
+      - data/raw/coco2017/archives/train2017.zip
+    outs:
+      - data/raw/coco2017/train2017:
+          cache: false
+  extract_val:
+    cmd: scripts/data/extract_coco.sh val2017
+    deps:
+      - scripts/data/extract_coco.sh
+      - data/raw/coco2017/archives/val2017.zip
+    outs:
+      - data/raw/coco2017/val2017:
+          cache: false
+  extract_test:
+    cmd: scripts/data/extract_coco.sh test2017
+    deps:
+      - scripts/data/extract_coco.sh
+      - data/raw/coco2017/archives/test2017.zip
+    outs:
+      - data/raw/coco2017/test2017:
+          cache: false
+  extract_annotations:
+    cmd: scripts/data/extract_coco.sh annotations
+    deps:
+      - scripts/data/extract_coco.sh
+      - data/raw/coco2017/archives/annotations_trainval2017.zip
+    outs:
+      - data/raw/coco2017/annotations:
+          cache: false

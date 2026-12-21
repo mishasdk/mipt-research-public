@@ -1,0 +1,126 @@
+schema: '2.0'
+stages:
+  extract_train:
+    cmd: scripts/data/extract_coco.sh train2017
+    deps:
+    - path: data/raw/coco2017/archives/train2017.zip
+      hash: md5
+      md5: cced6f7f71b7629ddf16f17bbcfab6b2
+      size: 19336861798
+    - path: scripts/data/extract_coco.sh
+      hash: md5
+      md5: ed52be3c9542b1fa6e6c217895b77f64
+      size: 956
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/train2017
+      hash: md5
+      md5: 107409cf0f5a123bade82b25cbfa38b8.dir
+      size: 19314466396
+      nfiles: 118287
+  extract_val:
+    cmd: scripts/data/extract_coco.sh val2017
+    deps:
+    - path: data/raw/coco2017/archives/val2017.zip
+      hash: md5
+      md5: 442b8da7639aecaf257c1dceb8ba8c80
+      size: 815585330
+    - path: scripts/data/extract_coco.sh
+      hash: md5
+      md5: ed52be3c9542b1fa6e6c217895b77f64
+      size: 956
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/val2017
+      hash: md5
+      md5: a0173f60761f977a5afe88aa2d75acb6.dir
+      size: 814705164
+      nfiles: 5000
+  extract_test:
+    cmd: scripts/data/extract_coco.sh test2017
+    deps:
+    - path: data/raw/coco2017/archives/test2017.zip
+      hash: md5
+      md5: 77ad2c53ac5d0aea611d422c0938fb35
+      size: 6646970404
+    - path: scripts/data/extract_coco.sh
+      hash: md5
+      md5: ed52be3c9542b1fa6e6c217895b77f64
+      size: 956
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/test2017
+      hash: md5
+      md5: 8f9ff1b68ed6db106b1f5445beee6838.dir
+      size: 6639558748
+      nfiles: 40670
+  extract_annotations:
+    cmd: scripts/data/extract_coco.sh annotations
+    deps:
+    - path: data/raw/coco2017/archives/annotations_trainval2017.zip
+      hash: md5
+      md5: f4bbac642086de4f52a3fdda2de5fa2c
+      size: 252907541
+    - path: scripts/data/extract_coco.sh
+      hash: md5
+      md5: ed52be3c9542b1fa6e6c217895b77f64
+      size: 956
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/annotations
+      hash: md5
+      md5: 1b4ce3d407ac70dc7f3a4c0933f77469.dir
+      size: 834416290
+      nfiles: 6
+  download@train2017:
+    cmd: scripts/data/download_coco.sh train2017
+    deps:
+    - path: scripts/data/download_coco.sh
+      hash: md5
+      md5: 9adfbcd87c76f637cfbe855ba0d8d87d
+      size: 925
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/archives/train2017.zip
+      hash: md5
+      md5: cced6f7f71b7629ddf16f17bbcfab6b2
+      size: 19336861798
+  download@val2017:
+    cmd: scripts/data/download_coco.sh val2017
+    deps:
+    - path: scripts/data/download_coco.sh
+      hash: md5
+      md5: 9adfbcd87c76f637cfbe855ba0d8d87d
+      size: 925
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/archives/val2017.zip
+      hash: md5
+      md5: 442b8da7639aecaf257c1dceb8ba8c80
+      size: 815585330
+  download@test2017:
+    cmd: scripts/data/download_coco.sh test2017
+    deps:
+    - path: scripts/data/download_coco.sh
+      hash: md5
+      md5: 9adfbcd87c76f637cfbe855ba0d8d87d
+      size: 925
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/archives/test2017.zip
+      hash: md5
+      md5: 77ad2c53ac5d0aea611d422c0938fb35
+      size: 6646970404
+  download@annotations_trainval2017:
+    cmd: scripts/data/download_coco.sh annotations_trainval2017
+    deps:
+    - path: scripts/data/download_coco.sh
+      hash: md5
+      md5: 9adfbcd87c76f637cfbe855ba0d8d87d
+      size: 925
+      isexec: true
+    outs:
+    - path: data/raw/coco2017/archives/annotations_trainval2017.zip
+      hash: md5
+      md5: f4bbac642086de4f52a3fdda2de5fa2c
+      size: 252907541
